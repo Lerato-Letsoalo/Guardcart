@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuardCart — Smart Shopping Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- AUTH SCREENS                                    -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="authShell">
+
+  <!-- SIGN IN -->
+  <div id="signInScreen" class="auth-shell">
+    <div class="auth-brand">
+      <div class="auth-brand-content">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span class="auth-logo-text">GuardCart</span>
+        </div>
+        <div class="auth-headline">Shop smarter.<br><span>Stay protected.</span></div>
+        <div class="auth-desc">GuardCart's three AI agents monitor every purchase for fraud, budget overruns, and impulse behaviour — so you can shop with confidence.</div>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon" style="background:rgba(26,95,255,0.2);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B9AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="auth-feature-title">Budget Agent</div>
+            <div class="auth-feature-desc">Tracks rand spending in real time and warns you before you overshoot your monthly limit</div>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon" style="background:rgba(185,28,28,0.2);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <div class="auth-feature-title">Fraud Agent</div>
+            <div class="auth-feature-desc">Scans websites for scam signals and only recommends stores with verified trust scores</div>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon" style="background:rgba(180,83,9,0.2);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB84D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div>
+            <div class="auth-feature-title">Impulse Agent</div>
+            <div class="auth-feature-desc">Detects rushed or emotional buying and suggests a cooling-off period before you confirm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-panel">
+      <div class="auth-form-box">
+        <div class="auth-form-title">Sign in to GuardCart</div>
+        <div class="auth-form-sub">Protect your spending with AI-powered oversight</div>
+        <div id="signInError" class="alert alert-danger" style="display:none;">
+          <div class="alert-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="alert-body"><div class="alert-title" id="signInErrorMsg">Invalid credentials</div></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input class="form-input" id="siEmail" type="email" placeholder="you@example.co.za" autocomplete="email">
+          <div class="form-error" id="siEmailErr">Please enter a valid email address</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="siPassword" type="password" placeholder="Your password" autocomplete="current-password">
+          <div class="form-error" id="siPassErr">Password is required</div>
+        </div>
+        <button class="btn-full btn-primary-full" id="signInBtn" onclick="handleSignIn()">Sign in</button>
+        <div class="auth-divider">or</div>
+        <button class="btn-full" onclick="demoLogin()" style="background:var(--bg2);border:1.5px solid var(--border);color:var(--text);font-family:var(--sans);font-size:14px;font-weight:600;padding:10px;border-radius:var(--r-md);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.15s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Try demo account
+        </button>
+        <div class="auth-switch">Don't have an account? <a onclick="showScreen('register')">Create one</a></div>
+        <div class="auth-terms">By signing in you agree to GuardCart's Terms of Service and Privacy Policy</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="registerScreen" class="auth-shell" style="display:none;">
+    <div class="auth-brand">
+      <div class="auth-brand-content">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span class="auth-logo-text">GuardCart</span>
+        </div>
+        <div class="auth-headline">Your privacy.<br><span>Our priority.</span></div>
+        <div class="auth-desc">Your data stays yours. GuardCart stores only what you allow, never sells your shopping data, and encrypts all transaction records.</div>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon" style="background:rgba(13,122,78,0.2);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <div class="auth-feature-title">End-to-end encryption</div>
+            <div class="auth-feature-desc">All spending data is encrypted before storage — only you can read your history</div>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon" style="background:rgba(26,95,255,0.2);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B9AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="auth-feature-title">No data selling</div>
+            <div class="auth-feature-desc">We never share your purchase history with advertisers or third parties</div>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon" style="background:rgba(91,33,182,0.2);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+          <div>
+            <div class="auth-feature-title">Delete anytime</div>
+            <div class="auth-feature-desc">Permanently delete your account and all associated data with one click</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-panel">
+      <div class="auth-form-box">
+        <div class="auth-form-title">Create your account</div>
+        <div class="auth-form-sub">Set up GuardCart in under 2 minutes</div>
+        <div id="regError" class="alert alert-danger" style="display:none;">
+          <div class="alert-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="alert-body"><div class="alert-title" id="regErrorMsg">Please fix the errors below</div></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First name</label>
+            <input class="form-input" id="regFirst" type="text" placeholder="Thabo" autocomplete="given-name">
+            <div class="form-error" id="regFirstErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last name</label>
+            <input class="form-input" id="regLast" type="text" placeholder="Nkosi" autocomplete="family-name">
+            <div class="form-error" id="regLastErr">Required</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input class="form-input" id="regEmail" type="email" placeholder="you@example.co.za" autocomplete="email">
+          <div class="form-error" id="regEmailErr">Valid email required</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Monthly shopping budget</label>
+          <div style="position:relative;">
+            <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text3);font-family:var(--mono);">R</span>
+            <input class="form-input" id="regBudget" type="number" placeholder="5 000" style="padding-left:28px;" min="100" max="1000000">
+          </div>
+          <div class="form-error" id="regBudgetErr">Enter a valid budget (min R100)</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="regPass" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+          <div class="form-error" id="regPassErr">Password must be at least 8 characters</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm password</label>
+          <input class="form-input" id="regPass2" type="password" placeholder="Repeat password" autocomplete="new-password">
+          <div class="form-error" id="regPass2Err">Passwords do not match</div>
+        </div>
+        <button class="btn-full btn-primary-full" id="regBtn" onclick="handleRegister()">Create account</button>
+        <div class="auth-switch">Already have an account? <a onclick="showScreen('signin')">Sign in</a></div>
+        <div class="auth-terms">By creating an account you agree to GuardCart's Terms of Service and Privacy Policy. We comply with POPIA.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- APP SHELL                                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="app-shell" id="appShell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="sidebar-logo-text">Guard<span>Cart</span></div>
+          <div class="sidebar-tagline">Shopping Protection</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" onclick="nav('dashboard')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="nav('budget')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Budget Planner
+      </div>
+      <div class="nav-section-label">Protection</div>
+      <div class="nav-item" onclick="nav('scanner')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Website Scanner
+      </div>
+      <div class="nav-item" onclick="nav('simulator')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Shopping Simulator
+        <span class="nav-badge">LIVE</span>
+      </div>
+      <div class="nav-item" onclick="nav('concierge')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        AI Concierge
+      </div>
+      <div class="nav-section-label">System</div>
+      <div class="nav-item" onclick="nav('agents')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+        Agent Monitor
+      </div>
+      <div class="nav-item" onclick="nav('settings')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="userAvatar">TN</div>
+        <div>
+          <div class="user-name" id="userName">Thabo Nkosi</div>
+          <div class="user-plan">Free plan</div>
+        </div>
+        <div class="user-signout" onclick="handleSignOut()" title="Sign out">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </div>
+      </div>
+      <div class="budget-widget">
+        <div class="budget-widget-label">Monthly Budget</div>
+        <div class="budget-bar"><div class="budget-bar-fill" id="sbBudgetFill" style="width:62%"></div></div>
+        <div class="budget-stats">
+          <span class="budget-used" id="sbBudgetUsed">R9 300</span>
+          <span class="budget-total" id="sbBudgetTotal">/ R15 000</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ══════════ DASHBOARD ══════════ -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-hd">
+        <div>
+          <div class="page-title">Dashboard</div>
+          <div class="page-subtitle">Your real-time spending safety overview</div>
+        </div>
+        <div class="hd-right">
+          <div class="badge b-safe"><span class="b-dot"></span> All agents active</div>
+          <button class="btn btn-secondary" onclick="refreshDash(this)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+      <div class="alert alert-warn" id="dashAlert">
+        <div class="alert-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="alert-body">
+          <div class="alert-title">Budget warning — 62% of monthly limit used</div>
+          <div class="alert-sub">You have spent R9 300 of your R15 000 budget. The Budget Agent recommends slowing discretionary spending.</div>
+        </div>
+        <button class="btn btn-secondary" style="font-size:12px;padding:5px 12px;flex-shrink:0;" onclick="this.closest('.alert').remove()">Dismiss</button>
+      </div>
+      <div class="g4" style="margin-bottom:16px;">
+        <div class="card"><div class="card-label">Monthly spent</div><div class="card-value" style="color:var(--blue)">R9 300</div><div class="card-delta delta-dn">+R1 340 vs last month</div></div>
+        <div class="card"><div class="card-label">Scams blocked</div><div class="card-value" style="color:var(--red)">7</div><div class="card-delta delta-up">3 this week</div></div>
+        <div class="card"><div class="card-label">Impulse nudges</div><div class="card-value" style="color:var(--amber)">12</div><div class="card-delta delta-up">R5 100 saved</div></div>
+        <div class="card"><div class="card-label">Trust score</div><div class="card-value" style="color:var(--green)">94</div><div class="card-delta delta-up">+2 pts this week</div></div>
+      </div>
+      <div class="g2-1" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="sec-title">Spending this month</div>
+          <canvas id="spendChart" style="max-height:220px;"></canvas>
+        </div>
+        <div class="card">
+          <div class="sec-title">Risk breakdown</div>
+          <div style="display:flex;align-items:center;justify-content:center;margin:8px 0 12px;">
+            <canvas id="riskChart" style="max-height:160px;max-width:160px;"></canvas>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;"><span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:var(--green);display:inline-block;"></span>Safe</span><span style="font-family:var(--mono);color:var(--text3);">68%</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;"><span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:var(--amber);display:inline-block;"></span>Moderate</span><span style="font-family:var(--mono);color:var(--text3);">22%</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;"><span style="display:flex;align-items:center;gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:var(--red);display:inline-block;"></span>High risk</span><span style="font-family:var(--mono);color:var(--text3);">10%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-title">Recent transactions</div>
+        <table class="tbl">
+          <thead><tr><th>Item</th><th>Store</th><th>Date</th><th>Status</th><th style="text-align:right">Amount</th></tr></thead>
+          <tbody>
+            <tr><td class="td-main">MacBook accessory</td><td class="td-mono">takealot.com</td><td class="td-mono">Today</td><td><div class="badge b-safe">Safe</div></td><td class="td-mono" style="text-align:right;color:var(--red)">-R749</td></tr>
+            <tr><td class="td-main">Nike Air Max</td><td class="td-mono">nike.com</td><td class="td-mono">Yesterday</td><td><div class="badge b-warn">Impulse</div></td><td class="td-mono" style="text-align:right;color:var(--red)">-R1 799</td></tr>
+            <tr><td class="td-main">suspicious-deals.io — BLOCKED</td><td class="td-mono">Fraud Agent</td><td class="td-mono">2 days ago</td><td><div class="badge b-danger">Blocked</div></td><td class="td-mono" style="text-align:right;color:var(--green)">R0</td></tr>
+            <tr><td class="td-main">Programming books</td><td class="td-mono">loot.co.za</td><td class="td-mono">3 days ago</td><td><div class="badge b-safe">Safe</div></td><td class="td-mono" style="text-align:right;color:var(--red)">-R1 190</td></tr>
+            <tr><td class="td-main">Samsung earbuds</td><td class="td-mono">incredible.co.za</td><td class="td-mono">5 days ago</td><td><div class="badge b-safe">Safe</div></td><td class="td-mono" style="text-align:right;color:var(--red)">-R1 299</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══════════ BUDGET ══════════ -->
+    <section class="page" id="page-budget">
+      <div class="page-hd">
+        <div><div class="page-title">Budget Planner</div><div class="page-subtitle">Set category limits and track rand spending with the Budget Agent</div></div>
+        <div class="badge b-info"><span class="b-dot"></span> Budget Agent</div>
+      </div>
+      <div class="g2-1" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="sec-title">Spending by category</div>
+          <canvas id="budgetChart" style="max-height:220px;"></canvas>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="text-align:center;">
+            <div class="card-label">Budget used</div>
+            <div style="margin:12px 0;">
+              <svg viewBox="0 0 120 120" width="120" height="120" style="display:block;margin:0 auto;">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="9"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--blue)" stroke-width="9" stroke-dasharray="314" stroke-dashoffset="119" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                <text x="60" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="20" font-weight="600" fill="var(--text)">62%</text>
+                <text x="60" y="74" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="var(--text3)">used</text>
+              </svg>
+            </div>
+            <div style="font-size:22px;font-weight:700;font-family:var(--mono);color:var(--navy);">R9 300</div>
+            <div style="font-size:12px;color:var(--text3);font-family:var(--mono);margin-top:2px;">of R15 000</div>
+            <div style="height:1px;background:var(--border);margin:12px 0;"></div>
+            <div style="font-size:13px;color:var(--green);font-family:var(--mono);font-weight:600;">R5 700 remaining</div>
+          </div>
+          <div class="card" style="background:var(--amber-lt);border-color:rgba(180,83,9,0.2);">
+            <div style="font-size:11px;color:var(--amber);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Budget Agent Alert</div>
+            <div style="font-size:13px;line-height:1.6;color:var(--text2);">At this pace you will reach your limit by <strong style="color:var(--amber);">18 June</strong>. Reduce spending by R570/day to stay on track.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div class="sec-title-plain">Category limits</div>
+          <button class="btn btn-secondary" onclick="addCategory()" style="font-size:12px;padding:6px 12px;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add category
+          </button>
+        </div>
+        <div id="catList"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title">AI budget advice</div>
+        <div id="budgetAdviceBox" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;font-size:13px;line-height:1.7;min-height:72px;color:var(--text3);">
+          Click the button below to get personalised budget recommendations from the Budget Agent.
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" id="budgetAdviceBtn" onclick="getBudgetAdvice(this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Get advice
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════ SCANNER ══════════ -->
+    <section class="page" id="page-scanner">
+      <div class="page-hd">
+        <div><div class="page-title">Website Scanner</div><div class="page-subtitle">Paste any URL to check it for fraud and scam signals</div></div>
+        <div class="badge b-danger"><span class="b-dot"></span> Fraud Agent</div>
+      </div>
+      <div class="scan-box">
+        <div style="margin:0 auto 12px;color:var(--blue);display:flex;justify-content:center;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="scan-box-title">Check any shopping website</div>
+        <div class="scan-box-desc">The Fraud Agent analyses SSL certificates, domain age, pricing anomalies, and trust signals to detect scams before you shop.</div>
+        <div class="url-row">
+          <input class="url-input" id="urlInput" type="url" placeholder="https://example-shop.co.za" onkeydown="if(event.key==='Enter')runScan()">
+          <button class="btn btn-primary" id="scanBtn" onclick="runScan()"><span id="scanBtnInner">Scan site</span></button>
+        </div>
+        <div class="scan-chips">
+          <div class="chip" onclick="fillUrl('https://takealot.com')">takealot.com</div>
+          <div class="chip" onclick="fillUrl('https://suspicious-deals.co.za')">suspicious-deals.co.za</div>
+          <div class="chip" onclick="fillUrl('https://incredible.co.za')">incredible.co.za</div>
+          <div class="chip" onclick="fillUrl('https://cheap-luxe99.net')">cheap-luxe99.net</div>
+        </div>
+      </div>
+      <div id="scanProgressWrap" style="display:none;max-width:640px;margin:16px auto 0;">
+        <div class="progress-bar"><div class="progress-fill" id="scanFill"></div></div>
+        <div class="progress-txt" id="scanStepTxt">Initialising Fraud Agent…</div>
+      </div>
+      <div class="scan-result" id="scanResult">
+        <div class="trust-header">
+          <div>
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-bottom:4px;">Trust score</div>
+            <div class="trust-score-num" id="trustNum">—</div>
+            <div class="trust-headline" id="trustHeadline"></div>
+            <div class="trust-url" id="trustUrl"></div>
+          </div>
+          <div style="text-align:right;"><div id="trustBadgeWrap"></div></div>
+        </div>
+        <div class="sec-title-plain">Signal breakdown</div>
+        <div id="scanSignals"></div>
+        <div class="verdict-box">
+          <div class="verdict-label">Fraud Agent Verdict</div>
+          <div id="verdictText" style="color:var(--text2);"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <div class="sec-title">Fraud Agent — Verified SA retailers</div>
+        <div class="store-grid">
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="store-name">Takealot</div><div class="store-score">96 / 100</div></div>
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><div class="store-name">Incredible</div><div class="store-score">92 / 100</div></div>
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="store-name">Loot.co.za</div><div class="store-score">90 / 100</div></div>
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div class="store-name">Makro</div><div class="store-score">94 / 100</div></div>
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="store-name">Woolworths</div><div class="store-score">97 / 100</div></div>
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="store-name">Pick n Pay</div><div class="store-score">95 / 100</div></div>
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></div><div class="store-name">Checkers</div><div class="store-score">95 / 100</div></div>
+          <div class="store-card"><div class="store-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="store-name">Mr Price</div><div class="store-score">88 / 100</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SIMULATOR ══════════ -->
+    <section class="page" id="page-simulator">
+      <div class="page-hd">
+        <div><div class="page-title">Shopping Simulator</div><div class="page-subtitle">Click any product — all three agents analyse the purchase in real time</div></div>
+        <div class="badge b-info"><span class="b-dot"></span> All agents monitoring</div>
+      </div>
+      <div class="alert alert-info">
+        <div class="alert-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <div class="alert-body">
+          <div class="alert-title">Simulation mode active</div>
+          <div class="alert-sub">Select a product below. The Orchestrator will dispatch all three agents and surface a Nudge when a purchase carries risk.</div>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- ══════════ CONCIERGE ══════════ -->
+    <section class="page" id="page-concierge">
+      <div class="page-hd">
+        <div><div class="page-title">AI Shopping Concierge</div><div class="page-subtitle">Describe what you want — GuardCart finds safe, budget-friendly South African retailers</div></div>
+        <div class="badge b-purple"><span class="b-dot"></span> Orchestrator online</div>
+      </div>
+      <div class="concierge-wrap">
+        <div class="chat-window" id="chatWindow">
+          <div class="chat-msg">
+            <div class="chat-av av-gc">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="bubble bubble-gc">
+              <strong>GuardCart Concierge</strong><br>
+              Hello! I coordinate the Budget, Fraud, and Impulse agents to help you shop safely in South Africa.<br><br>
+              Tell me what you are looking to buy and I will check prices across verified South African retailers, flag any fraud risks, and let you know if a purchase looks impulsive. What are you shopping for today?
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;" id="conciergeChips">
+          <div class="chip" onclick="sendChip('I want a new laptop under R12 000')">Laptop under R12 000</div>
+          <div class="chip" onclick="sendChip('Find me running shoes around R1 800')">Running shoes ~R1 800</div>
+          <div class="chip" onclick="sendChip('Is this Louis Vuitton bag for R2 200 on a new site legit?')">Suspicious luxury deal</div>
+          <div class="chip" onclick="sendChip('Best budget wireless headphones in SA')">Budget headphones</div>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chatInput" placeholder="What would you like to buy? e.g. 'Gaming chair under R3 500'" rows="2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+          <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Voice input">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <button class="btn btn-primary" onclick="sendChat()" id="chatSendBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ AGENTS ══════════ -->
+    <section class="page" id="page-agents">
+      <div class="page-hd">
+        <div><div class="page-title">Agent Monitor</div><div class="page-subtitle">Live status of GuardCart's three AI protection agents and the Orchestrator</div></div>
+        <div class="badge b-safe"><span class="b-dot"></span> Orchestrator healthy</div>
+      </div>
+      <div class="g3" style="margin-bottom:16px;">
+        <div class="agent-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="agent-icon-wrap" style="background:var(--blue-lt);color:var(--blue);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+            <div class="agent-status"><div class="live-dot"></div><span style="color:var(--green)">Active</span></div>
+          </div>
+          <div class="agent-title">Budget Agent</div>
+          <div class="agent-desc">Tracks monthly rand spending and triggers warnings when purchases approach or exceed your configured limit.</div>
+          <div class="agent-meta">
+            <div class="agent-meta-row"><span class="agent-meta-key">Budget used</span><span class="agent-meta-val" style="color:var(--amber)">62%</span></div>
+            <div class="agent-meta-row"><span class="agent-meta-key">Warnings sent</span><span class="agent-meta-val">4</span></div>
+            <div class="agent-meta-row" style="margin-bottom:0;"><span class="agent-meta-key">Last trigger</span><span class="agent-meta-val" style="color:var(--text3)">Nike checkout — 3h ago</span></div>
+          </div>
+        </div>
+        <div class="agent-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="agent-icon-wrap" style="background:var(--red-lt);color:var(--red);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <div class="agent-status"><div class="live-dot"></div><span style="color:var(--green)">Active</span></div>
+          </div>
+          <div class="agent-title">Fraud Agent</div>
+          <div class="agent-desc">Scans websites for SSL issues, domain age, pricing anomalies, and fake review patterns. Blocks sites scoring below 30/100.</div>
+          <div class="agent-meta">
+            <div class="agent-meta-row"><span class="agent-meta-key">Sites scanned (30d)</span><span class="agent-meta-val">47</span></div>
+            <div class="agent-meta-row"><span class="agent-meta-key">Blocked</span><span class="agent-meta-val" style="color:var(--red)">7</span></div>
+            <div class="agent-meta-row" style="margin-bottom:0;"><span class="agent-meta-key">Last block</span><span class="agent-meta-val" style="color:var(--text3)">suspicious-deals.io — 2d ago</span></div>
+          </div>
+        </div>
+        <div class="agent-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div class="agent-icon-wrap" style="background:var(--amber-lt);color:var(--amber);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+            <div class="agent-status"><div class="live-dot"></div><span style="color:var(--green)">Active</span></div>
+          </div>
+          <div class="agent-title">Impulse Agent</div>
+          <div class="agent-desc">Detects rushed or emotional purchases — late-night sessions, first-visit flash sales, and unusually fast checkout behaviour.</div>
+          <div class="agent-meta">
+            <div class="agent-meta-row"><span class="agent-meta-key">Nudges sent (30d)</span><span class="agent-meta-val">12</span></div>
+            <div class="agent-meta-row"><span class="agent-meta-key">Heeded</span><span class="agent-meta-val" style="color:var(--green)">8</span></div>
+            <div class="agent-meta-row" style="margin-bottom:0;"><span class="agent-meta-key">Saved</span><span class="agent-meta-val" style="color:var(--green)">R5 100</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="sec-title">Orchestrator decision flow</div>
+        <div class="flow-row">
+          <div class="flow-node"><div class="flow-node-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><div class="flow-node-label">Purchase<br>attempt</div></div>
+          <div class="flow-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="flow-node" style="min-width:130px;"><div class="flow-node-icon" style="background:var(--navy);border-color:var(--navy2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div><div class="flow-node-label">Orchestrator</div><div class="flow-node-sub">Dispatches agents</div></div>
+          <div class="flow-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="flow-agents">
+            <div class="flow-agent-pill" style="background:var(--blue-lt);border-color:rgba(26,95,255,0.2);color:var(--blue);">Budget Agent</div>
+            <div class="flow-agent-pill" style="background:var(--red-lt);border-color:rgba(185,28,28,0.2);color:var(--red);">Fraud Agent</div>
+            <div class="flow-agent-pill" style="background:var(--amber-lt);border-color:rgba(180,83,9,0.2);color:var(--amber);">Impulse Agent</div>
+          </div>
+          <div class="flow-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="flow-node" style="min-width:120px;"><div class="flow-node-icon" style="background:var(--purple-lt);border-color:rgba(91,33,182,0.2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="flow-node-label">Aggregation</div><div class="flow-node-sub">Risk computed</div></div>
+          <div class="flow-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--border2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="flow-node"><div class="flow-node-icon" style="background:var(--green-lt);border-color:rgba(13,122,78,0.2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="flow-node-label">Nudge or<br>approve</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sec-title">Activity log</div>
+        <div id="agentLog" style="max-height:260px;overflow-y:auto;">
+          <div class="log-item safe">Budget Agent — APPROVED · Takealot accessory · Budget at 62%<span class="log-time">3h ago</span></div>
+          <div class="log-item warn">Impulse Agent — NUDGE · Nike checkout · Late-night first-visit purchase<span class="log-time">3h ago</span></div>
+          <div class="log-item danger">Fraud Agent — BLOCKED · suspicious-deals.io · Score: 12/100 · No SSL, domain 3 days old<span class="log-time">2d ago</span></div>
+          <div class="log-item safe">Budget Agent — APPROVED · Loot books · R1 190 · Budget at 54%<span class="log-time">3d ago</span></div>
+          <div class="log-item safe">Fraud Agent — SAFE · takealot.com · Score: 96/100 · All signals clear<span class="log-time">3d ago</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SETTINGS ══════════ -->
+    <section class="page" id="page-settings">
+      <div class="page-hd">
+        <div><div class="page-title">Settings</div><div class="page-subtitle">Configure agents, budgets, and notification preferences</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="sec-title">Budget Agent</div>
+          <div class="settings-row"><div><div class="settings-lbl">Monthly budget</div><div class="settings-desc">Your rand spending limit for the month</div></div><div style="display:flex;align-items:center;gap:6px;"><span style="font-family:var(--mono);font-size:13px;color:var(--text3);">R</span><input class="settings-input" type="number" id="settingsBudget" value="15000" min="100"></div></div>
+          <div class="settings-row"><div><div class="settings-lbl">Warning threshold</div><div class="settings-desc">Alert at this % of budget used</div></div><div style="display:flex;align-items:center;gap:8px;"><input type="range" min="50" max="95" value="75" id="thresholdSlider" oninput="document.getElementById('thresholdVal').textContent=this.value+'%'" style="width:90px;accent-color:var(--blue);"><span id="thresholdVal" style="font-family:var(--mono);font-size:12px;color:var(--amber);min-width:32px;">75%</span></div></div>
+          <div class="settings-row"><div><div class="settings-lbl">Per-category limits</div><div class="settings-desc">Enforce spending caps by category</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+        </div>
+        <div class="card">
+          <div class="sec-title">Fraud Agent</div>
+          <div class="settings-row"><div><div class="settings-lbl">Auto-block high-risk sites</div><div class="settings-desc">Block sites scoring below 30/100</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+          <div class="settings-row"><div><div class="settings-lbl">SSL certificate check</div><div class="settings-desc">Require valid HTTPS</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+          <div class="settings-row"><div><div class="settings-lbl">Domain age check</div><div class="settings-desc">Flag domains less than 90 days old</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+          <div class="settings-row"><div><div class="settings-lbl">Price anomaly detection</div><div class="settings-desc">Warn on unrealistically low prices</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+        </div>
+        <div class="card">
+          <div class="sec-title">Impulse Agent</div>
+          <div class="settings-row"><div><div class="settings-lbl">Cooling-off period</div><div class="settings-desc">Mandatory wait for flagged items</div></div><select class="settings-input" style="width:130px;"><option>30 minutes</option><option selected>1 hour</option><option>24 hours</option><option>48 hours</option></select></div>
+          <div class="settings-row"><div><div class="settings-lbl">Late-night mode</div><div class="settings-desc">Extra caution 22:00 – 07:00</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+          <div class="settings-row"><div><div class="settings-lbl">Flash sale blocker</div><div class="settings-desc">Slow down during timed promotions</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp"><span class="toggle-track"></span></label></div>
+        </div>
+        <div class="card">
+          <div class="sec-title">Notifications</div>
+          <div class="settings-row"><div><div class="settings-lbl">Browser notifications</div><div class="settings-desc">Real-time agent alerts</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+          <div class="settings-row"><div><div class="settings-lbl">Weekly summary</div><div class="settings-desc">Spending and safety report</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+          <div class="settings-row"><div><div class="settings-lbl">Agent explanations</div><div class="settings-desc">Show why each nudge was triggered</div></div><label class="toggle-wrap"><input type="checkbox" class="toggle-inp" checked><span class="toggle-track"></span></label></div>
+          <div class="settings-row"><div><div class="settings-lbl">Account</div><div class="settings-desc">Sign out and clear session data</div></div><button class="btn btn-danger-soft" onclick="handleSignOut()" style="font-size:12px;padding:6px 12px;">Sign out</button></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:20px;" onclick="saveSettings(this)">Save settings</button>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════ NUDGE OVERLAY ══════════ -->
+<div class="overlay" id="nudgeOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon" id="modalIcon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="modal-title" id="modalTitle">Hold on</div>
+        <div class="modal-sub" id="modalSub">GuardCart detected a risk signal</div>
+      </div>
+    </div>
+    <div id="modalAgentRows"></div>
+    <div class="ai-block" id="aiBlock"><span id="aiText"></span><span class="ai-cursor" id="aiCursor"></span></div>
+    <div class="signal-pills" id="signalPills"></div>
+    <div id="cooldownWrap" style="display:none;">
+      <div class="cooldown">
+        <div class="cooldown-label">Cooling-off period</div>
+        <div class="cooldown-time" id="cooldownTime">01:00</div>
+        <div class="progress-bar"><div class="progress-fill" id="cooldownFill" style="background:linear-gradient(90deg,var(--amber),var(--red));width:100%;"></div></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-danger-soft" id="modalBuyBtn" onclick="overrideNudge()">Buy anyway</button>
+      <button class="btn btn-success-soft" onclick="dismissNudge()">I will wait</button>
+      <button class="btn btn-secondary" onclick="findAlts()">Find safer options</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NOTIFICATION PANEL ══════════ -->
+<div id="notifOverlay" onclick="closeNotifPanel()"></div>
+<div id="notifPanel">
+  <div style="padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+    <div>
+      <div style="font-size:15px;font-weight:700;">Notifications</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:1px;">Agent alerts and system updates</div>
+    </div>
+    <button onclick="closeNotifPanel()" style="background:none;border:none;cursor:pointer;color:var(--text3);padding:4px;border-radius:6px;transition:color 0.12s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text3)'">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="notifList" style="flex:1;overflow-y:auto;"></div>
+  <div style="padding:14px 20px;border-top:1px solid var(--border);flex-shrink:0;">
+    <button onclick="NOTIFS.length=0;renderNotifs();updateNotifBadge();" style="width:100%;padding:9px;border-radius:var(--r-md);border:1.5px solid var(--border);background:var(--surface2);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);transition:all 0.12s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      Clear all notifications
+    </button>
+  </div>
+</div>
+
+<!-- ══════════ WELCOME MODAL ══════════ -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-card">
+    <div class="welcome-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div class="welcome-title">Welcome to GuardCart</div>
+    <div class="welcome-sub">Three AI agents are now protecting your spending. Here is what each one does:</div>
+    <div class="welcome-agents">
+      <div class="welcome-agent"><div class="welcome-agent-icon" style="background:var(--blue-lt);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="welcome-agent-name">Budget Agent</div><div class="welcome-agent-desc">Tracks rand spending and warns before you overshoot</div></div>
+      <div class="welcome-agent"><div class="welcome-agent-icon" style="background:var(--red-lt);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="welcome-agent-name">Fraud Agent</div><div class="welcome-agent-desc">Scans sites for scam signals and blocks bad actors</div></div>
+      <div class="welcome-agent"><div class="welcome-agent-icon" style="background:var(--amber-lt);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="welcome-agent-name">Impulse Agent</div><div class="welcome-agent-desc">Detects rushed buying and suggests a pause</div></div>
+    </div>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin-bottom:20px;">
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-bottom:6px;">Optional: Add your Anthropic API key for live AI</div>
+      <div class="api-key-row">
+        <input type="password" class="api-key-input" id="welcomeApiKey" placeholder="sk-ant-api03-…" autocomplete="off">
+        <button class="btn btn-secondary" onclick="saveWelcomeKey()" style="font-size:12px;padding:7px 14px;white-space:nowrap;">Save key</button>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:6px;">Without a key, GuardCart uses intelligent fallback responses. Your key is stored locally only.</div>
+    </div>
+    <button onclick="closeWelcome()" style="width:100%;padding:12px;background:var(--navy);color:#fff;border:none;border-radius:var(--r-md);font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='var(--navy2)'" onmouseout="this.style.background='var(--navy)'">
+      Start using GuardCart
+    </button>
+  </div>
+</div>
+
+<!-- ══════════ TOAST ══════════ -->
+<div class="toast" id="toast">
+  <svg width="15" height="15" id="toastIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- ══════════ SCRIPTS — load order matters ══════════ -->
+<script src="app.js"></script>
+<script src="auth.js"></script>
+<script src="agents.js"></script>
+<script src="scanner.js"></script>
+<script src="simulator.js"></script>
+<script src="budget.js"></script>
+<script src="concierge.js"></script>
+<script src="ui.js"></script>
+
+</body>
+</html>
